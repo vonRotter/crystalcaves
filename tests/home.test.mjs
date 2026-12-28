@@ -71,7 +71,7 @@ await test('levels: chosen with left and right, and each asks more', async () =>
   await playing();
   assert(await S((s) => `${s.level} ${s.lights} ${s.rescueTime}`) === '3 2 330', 'the rules of level 3');
   const r = await page.evaluate(async () => {
-    const C = await import('/src/scenes/cave.js'), n = (p) => { let k = 0; for (let s = 0; s < 6; s++) for (let d = 0; d < 3; d++) { const lv = C.generateCave(s * 31 + 3, d, p); if (!C.checkCave(lv)) k -= 1000; k += lv.bats.length + lv.grumbles.length + lv.plants.length + lv.stalactites.length; } return k; };
+    const C = await import('/src/scenes/cavegen.js'), n = (p) => { let k = 0; for (let s = 0; s < 6; s++) for (let d = 0; d < 3; d++) { const lv = C.generateCave(s * 31 + 3, d, p); if (!C.checkCave(lv)) k -= 1000; k += lv.bats.length + lv.grumbles.length + lv.plants.length + lv.stalactites.length; } return k; };
     return [n(1), n(4)];
   });
   assert(r[1] > r[0] + 8 && r[0] > 0, `dangers ${r}`);

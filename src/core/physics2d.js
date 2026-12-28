@@ -6,10 +6,6 @@ export function overlaps(b, s) {
   return b.x + b.w / 2 > s.x && b.x - b.w / 2 < s.x + s.w && b.y + b.h > s.y && b.y < s.y + s.h;
 }
 
-export function boxesTouch(a, b, pad = 0) {
-  return Math.abs(a.x - b.x) < (a.w + b.w) / 2 + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
-}
-
 export function approach(v, target, step) {
   return v < target ? Math.min(v + step, target) : Math.max(v - step, target);
 }
@@ -66,12 +62,6 @@ export function moveBody(b, dt, solids) {
     }
   }
   b.justLanded = b.grounded && !wasGrounded;
-}
-
-/** The solid (if any) whose area contains the point. */
-export function solidAt(solids, x, y) {
-  for (const s of solids) if (x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h) return s;
-  return null;
 }
 
 /**

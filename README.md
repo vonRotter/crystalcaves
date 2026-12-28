@@ -40,8 +40,8 @@ npm run build    # dist/
 npm test         # every test in headless Chromium; npm test -- cave for one file
 ```
 
-- `src/scenes/title.js` is the title. `cave.js` makes the caves and runs a trip, `cavemore.js` has the camp, the gear, and
-  the way up, `cavelamp.js` the lamp and losing, `cavesave.js` what is kept and what each level asks.
+- `src/scenes/title.js` is the title. `cavegen.js` makes the caves, `cave.js` runs a trip, `cavelook.js` has the models,
+  `cavemore.js` the camp, the gear, and the way up, `cavelamp.js` the lamp and losing, `cavesave.js` what is kept and what each level asks.
 - Every cave is checked with a model of how an explorer moves before anybody sees it: it can always be finished.
 - `src/core/shell.js` is what stands round the game: drawing, input, the pause menu, saving. `src/core/couch.js` is the
   link with Couch. The rest of `src/core/` are the shared basics. They came from Couch and are this game's own copy now.
